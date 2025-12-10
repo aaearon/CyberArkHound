@@ -193,10 +193,9 @@ class CyberArkClient:
     # API endpoints
     # ------------------------------------------------------------------
     def authenticate(self) -> None:
-        # If using delegated authenticator (ISPSS), get token from it
+        # If using delegated authenticator (ISPSS), re-authenticate to get fresh token
         if self.authenticator:
-            # For ISPSS, authenticator.authenticate() was already called
-            # Just retrieve the token
+            self.authenticator.authenticate()
             self.token = self.authenticator.get_token()
             self.base = self.authenticator.get_base_url()
             self._is_ispss = self.authenticator.is_ispss()
